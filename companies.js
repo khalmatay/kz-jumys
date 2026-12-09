@@ -27,13 +27,6 @@ window.COMPANIES = [
     kk: "Өнімдік IT-компания: Kolesa.kz, Krisha.kz және Market.kz хабарландыру сервистері.",
   },
   {
-    name: "Chocofamily",
-    industry: "it",
-    link: "https://chocofamily.kz/careers",
-    ru: "Группа интернет-сервисов: Chocolife, Рахмет, Chocofood и другие.",
-    kk: "Интернет-сервистер тобы: Chocolife, Рахмет, Chocofood және басқалар.",
-  },
-  {
     name: "inDrive",
     industry: "it",
     link: "https://careers.indrive.com/",
