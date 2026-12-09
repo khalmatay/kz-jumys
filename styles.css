@@ -153,6 +153,29 @@ h1 { font-size: 36px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02e
 
 .apply { font-weight: 500; white-space: nowrap; }
 
+/* дочерние компании */
+.more {
+  border: 1px solid var(--line); background: none; cursor: pointer; color: var(--muted);
+  border-radius: 999px; padding: 1px 9px; font-size: 11px; white-space: nowrap;
+}
+.more:hover { color: var(--text); border-color: var(--faint); }
+.more[aria-expanded="true"] { color: var(--bg); background: var(--text); border-color: var(--text); }
+.subs {
+  grid-column: 2 / -1; list-style: none; margin: 4px 0 0; padding: 0 0 0 14px;
+  border-left: 2px solid var(--line);
+}
+.sub {
+  display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 16px;
+  padding: 8px 0;
+}
+.sub + .sub { border-top: 1px dashed var(--line); }
+.sub .main { flex-direction: column; gap: 0; align-items: flex-start; }
+.sub .name { font-size: 15px; }
+.sub-desc { color: var(--muted); font-size: 13px; }
+.list.cards .subs { grid-column: 1 / -1; }
+.list.cards .sub { grid-template-columns: 1fr auto; }
+.list.cards .sub .main { grid-column: 1 / -1; }
+
 /* вид «карточки» */
 .list.cards {
   border-top: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px;
@@ -191,7 +214,11 @@ footer .note { flex-basis: 100%; color: var(--faint); font-size: 12px; line-heig
   h1 { font-size: 28px; }
   .tools { flex-direction: column; align-items: stretch; gap: 14px; }
   .row { grid-template-columns: 24px 1fr auto; gap: 4px 12px; }
-  .row .status { grid-column: 2; grid-row: 2; justify-self: start; padding-left: 0; text-align: left; }
-  .row .apply { grid-column: 3; grid-row: 1 / span 2; }
-  .list.cards .row .status, .list.cards .row .apply { grid-column: auto; grid-row: auto; }
+  .row > .status { grid-column: 2; grid-row: 2; justify-self: start; padding-left: 0; text-align: left; }
+  .row > .apply { grid-column: 3; grid-row: 1 / span 2; }
+  .list.cards .row > .status, .list.cards .row > .apply { grid-column: auto; grid-row: auto; }
+  .subs { grid-column: 1 / -1; }
+  .sub { grid-template-columns: 1fr auto; gap: 2px 12px; }
+  .sub .main { grid-column: 1 / -1; }
+  .sub .status { justify-self: start; padding-left: 0; text-align: left; }
 }

@@ -14,6 +14,7 @@ const TEXT = {
     search: "Поиск компании…",
     empty: "Ничего не нашлось. Попробуйте другой запрос или отрасль.",
     apply: "Подать →",
+    more: (n) => `${n} ${plural(n, "компания", "компании", "компаний")} ▾`,
     status: { not: "Не подавал", applied: "Подал", interview: "Интервью", offer: "Оффер", rejected: "Отказ", none: "Нет вакансий" },
     suggestTitle: "Не нашли компанию?",
     suggestText: "Знаете казахстанскую компанию, которая ищет людей?",
@@ -32,6 +33,7 @@ const TEXT = {
     search: "Компанияны іздеу…",
     empty: "Ештеңе табылмады. Басқа сұрау немесе сала таңдап көріңіз.",
     apply: "Өтінім →",
+    more: (n) => `${n} компания ▾`,
     status: { not: "Берілмеді", applied: "Берілді", interview: "Сұхбат", offer: "Оффер", rejected: "Бас тарту", none: "Бос орын жоқ" },
     suggestTitle: "Компанияны таппадыңыз ба?",
     suggestText: "Қызметкер іздеп жүрген қазақстандық компанияны білесіз бе?",
@@ -60,6 +62,7 @@ const state = {
   query: "",
   notAppliedFirst: load("notAppliedFirst", false),
   statuses: load("statuses", {}),
+  open: new Set(),
 };
 
 const $ = (id) => document.getElementById(id);
@@ -101,12 +104,36 @@ function renderStatic() {
   }
 }
 
+function statusSelect(name, t) {
+  const current = state.statuses[name] || "not";
+  const sel = el("select", { class: "status", "data-s": current, "aria-label": name });
+  for (const k of STATUS_KEYS) {
+    const o = el("option", { value: k }, t.status[k]);
+    if (k === current) o.selected = true;
+    sel.append(o);
+  }
+  sel.addEventListener("change", () => {
+    if (sel.value === "not") delete state.statuses[name];
+    else state.statuses[name] = sel.value;
+    localStorage.setItem("statuses", JSON.stringify(state.statuses));
+    sel.dataset.s = sel.value;
+    if (state.notAppliedFirst) renderList();
+  });
+  return sel;
+}
+
+function applyLink(c, t) {
+  return el("a", { class: "apply", href: c.link, target: "_blank", rel: "noopener", title: c[state.lang] }, t.apply);
+}
+
+const matches = (c, q) => [c.name, c.ru, c.kk].some((s) => s.toLowerCase().includes(q));
+
 function renderList() {
   const t = TEXT[state.lang];
   const q = state.query.trim().toLowerCase();
   let list = window.COMPANIES.filter((c) =>
     (state.industry === "all" || c.industry === state.industry) &&
-    (!q || [c.name, c.ru, c.kk].some((s) => s.toLowerCase().includes(q))));
+    (!q || matches(c, q) || (c.children || []).some((k) => matches(k, q))));
 
   if (state.notAppliedFirst) {
     const notApplied = (c) => (state.statuses[c.name] || "not") === "not";
@@ -118,32 +145,39 @@ function renderList() {
   ol.replaceChildren();
   list.forEach((c, i) => {
     const li = el("li", { class: "row" });
+    const kids = c.children || [];
+    // при поиске по дочерней компании группа раскрывается сама
+    const open = state.open.has(c.name) || (!!q && kids.some((k) => matches(k, q)));
 
     const main = el("div", { class: "main" });
     main.append(
       el("span", { class: "name" }, c.name),
       el("span", { class: "pill mono" }, t.industries[c.industry]),
-      el("span", { class: "desc" }, c[state.lang]),
     );
-
-    const current = state.statuses[c.name] || "not";
-    const sel = el("select", { class: "status", "data-s": current, "aria-label": c.name });
-    for (const k of STATUS_KEYS) {
-      const o = el("option", { value: k }, t.status[k]);
-      if (k === current) o.selected = true;
-      sel.append(o);
+    if (kids.length) {
+      const btn = el("button", { type: "button", class: "more mono", "aria-expanded": String(open), "aria-controls": "sub-" + i }, t.more(kids.length));
+      btn.addEventListener("click", () => {
+        if (state.open.has(c.name)) state.open.delete(c.name);
+        else state.open.add(c.name);
+        renderList();
+      });
+      main.append(btn);
     }
-    sel.addEventListener("change", () => {
-      if (sel.value === "not") delete state.statuses[c.name];
-      else state.statuses[c.name] = sel.value;
-      localStorage.setItem("statuses", JSON.stringify(state.statuses));
-      sel.dataset.s = sel.value;
-      if (state.notAppliedFirst) renderList();
-    });
+    main.append(el("span", { class: "desc" }, c[state.lang]));
 
-    const apply = el("a", { class: "apply", href: c.link, target: "_blank", rel: "noopener", title: c[state.lang] }, t.apply);
+    li.append(el("span", { class: "num mono" }, `${i + 1}.`), main, statusSelect(c.name, t), applyLink(c, t));
 
-    li.append(el("span", { class: "num mono" }, `${i + 1}.`), main, sel, apply);
+    if (kids.length && open) {
+      const ul = el("ul", { class: "subs", id: "sub-" + i });
+      for (const k of kids) {
+        const sub = el("li", { class: "sub" });
+        const m = el("div", { class: "main" });
+        m.append(el("span", { class: "name" }, k.name), el("span", { class: "sub-desc" }, k[state.lang]));
+        sub.append(m, statusSelect(k.name, t), applyLink(k, t));
+        ul.append(sub);
+      }
+      li.append(ul);
+    }
     ol.append(li);
   });
   $("empty").hidden = list.length > 0;
