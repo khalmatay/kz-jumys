@@ -6,6 +6,13 @@ const hh = (q) =>
 
 window.COMPANIES = [
   {
+    name: "Higgsfield",
+    industry: "it",
+    link: "https://higgsfield.ai/careers",
+    ru: "Генеративный ИИ для видео. Большая инженерная команда в Алматы.",
+    kk: "Бейнеге арналған генеративті ЖИ. Алматыда үлкен инженерлік командасы бар.",
+  },
+  {
     name: "Kaspi.kz",
     industry: "it",
     link: hh("Kaspi"),
