@@ -1,4 +1,4 @@
-const REPO_ISSUES = "https://github.com/khalmatay/kz-intern/issues/new?title=" +
+const REPO_ISSUES = "https://github.com/khalmatay/kz-jumys/issues/new?title=" +
   encodeURIComponent("Новая компания / Жаңа компания");
 
 const STATUS_KEYS = ["not", "applied", "interview", "offer", "rejected", "none"];
