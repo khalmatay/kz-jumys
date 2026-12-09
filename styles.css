@@ -57,7 +57,7 @@ button { font: inherit; color: inherit; }
 .mark {
   display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px;
   background: var(--text); color: var(--bg);
-  font-weight: 700; font-size: 15px; line-height: 1; padding-bottom: 2px;
+  font-weight: 700; font-size: 12px; letter-spacing: -0.02em; line-height: 1;
 }
 .word { font-weight: 700; font-size: 17px; letter-spacing: -0.02em; }
 
