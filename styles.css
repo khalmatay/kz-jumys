@@ -93,6 +93,11 @@ button { font: inherit; color: inherit; }
 .hero { text-align: center; padding: 72px 0 28px; }
 h1 { font-size: 36px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 10px; }
 .sub { color: var(--muted); margin: 0; }
+.remote {
+  display: inline-block; margin: 14px 0 0; padding: 6px 14px; border-radius: 999px;
+  font-size: 13px; font-weight: 500; line-height: 1.4;
+  color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
 
 /* список / карточки */
 .views { display: flex; justify-content: center; gap: 28px; margin-bottom: 32px; }
