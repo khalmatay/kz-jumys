@@ -5,43 +5,53 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>KZ Intern: стажировки в казахстанских компаниях</title>
   <meta name="description" content="Каталог стажировок и вакансий для студентов и выпускников в компаниях Казахстана." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script>
+    // тема ставится до отрисовки, чтобы не мигало
+    const t = localStorage.getItem("theme") ||
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.dataset.theme = t;
+  </script>
 </head>
 <body>
-  <header class="top">
-    <div class="wrap top-row">
-      <a class="logo" href="./">KZ<span>Intern</span></a>
-      <nav class="lang" aria-label="Язык / Тіл">
+  <div class="page">
+    <nav class="top">
+      <div class="mono lang">
         <button type="button" data-lang="ru">RU</button>
         <button type="button" data-lang="kk">ҚАЗ</button>
-      </nav>
-    </div>
-  </header>
+      </div>
+      <button type="button" class="theme" id="theme" aria-label="Тёмная тема">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </nav>
 
-  <section class="hero">
-    <div class="wrap">
+    <header>
       <h1 data-i18n="title"></h1>
-      <p class="lead" data-i18n="lead"></p>
-      <p class="count" id="count"></p>
-    </div>
-  </section>
+      <p class="sub" data-i18n="lead"></p>
+    </header>
 
-  <main class="wrap">
-    <div class="controls">
+    <section>
       <input id="search" type="search" autocomplete="off" />
-      <div class="chips" id="chips" role="group"></div>
-    </div>
-    <div class="grid" id="grid"></div>
-    <p class="empty" id="empty" data-i18n="empty" hidden></p>
+      <div class="mono filters" id="chips" role="group"></div>
+      <p class="mono count" id="count"></p>
+      <ul class="list" id="grid"></ul>
+      <p class="empty" id="empty" data-i18n="empty" hidden></p>
+    </section>
 
     <section class="suggest">
       <h2 data-i18n="suggestTitle"></h2>
-      <p data-i18n="suggestText"></p>
-      <a class="btn" id="suggestLink" target="_blank" rel="noopener" data-i18n="suggestBtn"></a>
+      <p><span data-i18n="suggestText"></span> <a id="suggestLink" target="_blank" rel="noopener" data-i18n="suggestBtn"></a></p>
     </section>
-  </main>
 
-  <footer class="wrap foot" data-i18n="footer"></footer>
+    <footer class="mono">
+      <span>KZ Intern</span>
+      <a href="https://github.com/khalmatay/kz-intern" target="_blank" rel="noopener">GitHub</a>
+      <span class="note" data-i18n="footer"></span>
+    </footer>
+  </div>
 
   <script src="companies.js"></script>
   <script src="app.js"></script>
