@@ -1,8 +1,8 @@
 // Список компаний. Чтобы добавить компанию, скопируйте любой блок и измените поля.
 // industry: it | bank | telecom | energy | consulting | transport | retail
-// link: страница карьеры компании; если её нет, ссылка на вакансии без опыта на hh.kz
+// link: страница карьеры компании; если её нет, ссылка на вакансии компании на hh.kz
 const hh = (q) =>
-  "https://hh.kz/search/vacancy?experience=noExperience&area=40&text=" + encodeURIComponent(q);
+  "https://hh.kz/search/vacancy?area=40&text=" + encodeURIComponent(q);
 
 window.COMPANIES = [
   {
