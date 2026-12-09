@@ -1,36 +1,40 @@
 const REPO_ISSUES = "https://github.com/khalmatay/kz-intern/issues/new?title=" +
   encodeURIComponent("Новая компания / Жаңа компания");
 
+const STATUS_KEYS = ["not", "applied", "interview", "offer", "rejected", "none"];
+
 const TEXT = {
   ru: {
-    title: "Найди стажировку в казахстанской компании",
-    lead: "Собрали в одном месте компании Казахстана, которые берут студентов и выпускников без опыта.",
-    count: (n) => `${n} ${plural(n, "компания", "компании", "компаний")}`,
-    search: "Поиск по названию или описанию…",
+    title: "Найди свою стажировку здесь",
+    count: (n) => `Среди ${n} ${plural(n, "компании", "компаний", "компаний")} Казахстана`,
+    viewList: "Список",
+    viewCards: "Карточки",
+    notAppliedFirst: "Сначала не поданные",
+    search: "Поиск компании…",
     empty: "Ничего не нашлось. Попробуйте другой запрос или отрасль.",
-    apply: "Перейти к вакансиям",
-    viaHH: "вакансии без опыта на hh.kz",
-    viaSite: "страница карьеры компании",
+    apply: "Подать →",
+    status: { not: "Не подавал", applied: "Подал", interview: "Интервью", offer: "Оффер", rejected: "Отказ", none: "Нет вакансий" },
     suggestTitle: "Не нашли компанию?",
-    suggestText: "Если знаете казахстанскую компанию, которая берёт стажёров, предложите её, и мы добавим в каталог.",
-    suggestBtn: "Предложить компанию",
-    footer: "KZ Intern: каталог ссылок на карьерные страницы компаний. Набор и условия стажировок определяют сами компании.",
-    industries: { all: "Все", it: "IT", bank: "Банки и финансы", telecom: "Телеком", energy: "Энергетика и недра", consulting: "Консалтинг", transport: "Транспорт", retail: "Ритейл" },
+    suggestText: "Знаете казахстанскую компанию, которая берёт стажёров?",
+    suggestBtn: "Предложите её",
+    footer: "Статусы заявок хранятся только в вашем браузере. Набор и условия стажировок определяют сами компании; если у компании нет страницы карьеры, ссылка ведёт на вакансии без опыта на hh.kz.",
+    industries: { all: "Все", it: "IT", bank: "Банки и финансы", telecom: "Телеком", energy: "Энергетика", consulting: "Консалтинг", transport: "Транспорт", retail: "Ритейл" },
   },
   kk: {
-    title: "Қазақстандық компаниядан тағылымдама тап",
-    lead: "Тәжірибесі жоқ студенттер мен түлектерді қабылдайтын Қазақстан компанияларын бір жерге жинадық.",
-    count: (n) => `${n} компания`,
-    search: "Атауы немесе сипаттамасы бойынша іздеу…",
+    title: "Тағылымдамаңды осы жерден тап",
+    count: (n) => `Қазақстанның ${n} компаниясының арасынан`,
+    viewList: "Тізім",
+    viewCards: "Карточкалар",
+    notAppliedFirst: "Алдымен өтінім берілмегендер",
+    search: "Компанияны іздеу…",
     empty: "Ештеңе табылмады. Басқа сұрау немесе сала таңдап көріңіз.",
-    apply: "Бос орындарға өту",
-    viaHH: "hh.kz-тегі тәжірибесіз бос орындар",
-    viaSite: "компанияның мансап беті",
+    apply: "Өтінім →",
+    status: { not: "Берілмеді", applied: "Берілді", interview: "Сұхбат", offer: "Оффер", rejected: "Бас тарту", none: "Бос орын жоқ" },
     suggestTitle: "Компанияны таппадыңыз ба?",
-    suggestText: "Тағылымдамашы қабылдайтын қазақстандық компанияны білсеңіз, ұсыныңыз, біз оны каталогқа қосамыз.",
-    suggestBtn: "Компания ұсыну",
-    footer: "KZ Intern: компаниялардың мансап беттеріне сілтемелер каталогы. Тағылымдамаға қабылдау мен шарттарын компаниялардың өздері анықтайды.",
-    industries: { all: "Барлығы", it: "IT", bank: "Банктер мен қаржы", telecom: "Телеком", energy: "Энергетика және жер қойнауы", consulting: "Консалтинг", transport: "Көлік", retail: "Ритейл" },
+    suggestText: "Тағылымдамашы қабылдайтын қазақстандық компанияны білесіз бе?",
+    suggestBtn: "Ұсыныңыз",
+    footer: "Өтінім мәртебелері тек сіздің браузеріңізде сақталады. Тағылымдамаға қабылдау мен шарттарын компаниялардың өздері анықтайды; компанияның мансап беті болмаса, сілтеме hh.kz-тегі тәжірибесіз бос орындарға апарады.",
+    industries: { all: "Барлығы", it: "IT", bank: "Банктер мен қаржы", telecom: "Телеком", energy: "Энергетика", consulting: "Консалтинг", transport: "Көлік", retail: "Ритейл" },
   },
 };
 
@@ -41,10 +45,17 @@ function plural(n, one, few, many) {
   return many;
 }
 
+function load(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+}
+
 const state = {
   lang: localStorage.getItem("lang") || "ru",
+  view: localStorage.getItem("view") || "list",
   industry: "all",
   query: "",
+  notAppliedFirst: load("notAppliedFirst", false),
+  statuses: load("statuses", {}),
 };
 
 const $ = (id) => document.getElementById(id);
@@ -64,9 +75,15 @@ function renderStatic() {
     if (typeof v === "string") n.textContent = v;
   });
   $("search").placeholder = t.search;
+  $("count").textContent = t.count(window.COMPANIES.length);
   $("suggestLink").href = REPO_ISSUES;
+  $("notApplied").checked = state.notAppliedFirst;
   document.querySelectorAll(".lang button").forEach((b) =>
     b.classList.toggle("active", b.dataset.lang === state.lang));
+  document.querySelectorAll(".views button").forEach((b) => {
+    b.classList.toggle("active", b.dataset.view === state.view);
+    b.setAttribute("aria-selected", b.dataset.view === state.view);
+  });
 
   const chips = $("chips");
   chips.replaceChildren();
@@ -74,35 +91,57 @@ function renderStatic() {
   for (const key of Object.keys(t.industries)) {
     if (key !== "all" && !used.has(key)) continue;
     const b = el("button", { type: "button", class: state.industry === key ? "active" : "" }, t.industries[key]);
-    b.addEventListener("click", () => { state.industry = key; renderStatic(); renderGrid(); });
+    b.addEventListener("click", () => { state.industry = key; renderStatic(); renderList(); });
     chips.append(b);
   }
 }
 
-function renderGrid() {
+function renderList() {
   const t = TEXT[state.lang];
   const q = state.query.trim().toLowerCase();
-  const list = window.COMPANIES.filter((c) =>
+  let list = window.COMPANIES.filter((c) =>
     (state.industry === "all" || c.industry === state.industry) &&
     (!q || [c.name, c.ru, c.kk].some((s) => s.toLowerCase().includes(q))));
 
-  const grid = $("grid");
-  grid.replaceChildren();
-  for (const c of list) {
-    const isHH = c.link.includes("hh.kz/search");
-    const a = el("a", { class: "row", href: c.link, target: "_blank", rel: "noopener" });
-    a.append(
-      el("span", { class: "name" }, c.name),
-      el("span", { class: "tag mono" }, t.industries[c.industry]),
-      el("span", { class: "desc" }, c[state.lang]),
-      el("span", { class: "via mono" }, isHH ? t.viaHH : t.viaSite),
-    );
-    const li = el("li");
-    li.append(a);
-    grid.append(li);
+  if (state.notAppliedFirst) {
+    const notApplied = (c) => (state.statuses[c.name] || "not") === "not";
+    list = [...list.filter(notApplied), ...list.filter((c) => !notApplied(c))];
   }
+
+  const ol = $("list");
+  ol.className = "list" + (state.view === "cards" ? " cards" : "");
+  ol.replaceChildren();
+  list.forEach((c, i) => {
+    const li = el("li", { class: "row" });
+
+    const main = el("div", { class: "main" });
+    main.append(
+      el("span", { class: "name" }, c.name),
+      el("span", { class: "pill mono" }, t.industries[c.industry]),
+      el("span", { class: "desc" }, c[state.lang]),
+    );
+
+    const current = state.statuses[c.name] || "not";
+    const sel = el("select", { class: "status", "data-s": current, "aria-label": c.name });
+    for (const k of STATUS_KEYS) {
+      const o = el("option", { value: k }, t.status[k]);
+      if (k === current) o.selected = true;
+      sel.append(o);
+    }
+    sel.addEventListener("change", () => {
+      if (sel.value === "not") delete state.statuses[c.name];
+      else state.statuses[c.name] = sel.value;
+      localStorage.setItem("statuses", JSON.stringify(state.statuses));
+      sel.dataset.s = sel.value;
+      if (state.notAppliedFirst) renderList();
+    });
+
+    const apply = el("a", { class: "apply", href: c.link, target: "_blank", rel: "noopener", title: c[state.lang] }, t.apply);
+
+    li.append(el("span", { class: "num mono" }, `${i + 1}.`), main, sel, apply);
+    ol.append(li);
+  });
   $("empty").hidden = list.length > 0;
-  $("count").textContent = t.count(list.length);
 }
 
 document.querySelectorAll(".lang button").forEach((b) =>
@@ -110,8 +149,22 @@ document.querySelectorAll(".lang button").forEach((b) =>
     state.lang = b.dataset.lang;
     localStorage.setItem("lang", state.lang);
     renderStatic();
-    renderGrid();
+    renderList();
   }));
+
+document.querySelectorAll(".views button").forEach((b) =>
+  b.addEventListener("click", () => {
+    state.view = b.dataset.view;
+    localStorage.setItem("view", state.view);
+    renderStatic();
+    renderList();
+  }));
+
+$("notApplied").addEventListener("change", (e) => {
+  state.notAppliedFirst = e.target.checked;
+  localStorage.setItem("notAppliedFirst", JSON.stringify(state.notAppliedFirst));
+  renderList();
+});
 
 $("theme").addEventListener("click", () => {
   const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
@@ -119,7 +172,11 @@ $("theme").addEventListener("click", () => {
   localStorage.setItem("theme", next);
 });
 
-$("search").addEventListener("input", (e) => { state.query = e.target.value; renderGrid(); });
+$("search").addEventListener("input", (e) => { state.query = e.target.value; renderList(); });
+
+const toTop = $("toTop");
+addEventListener("scroll", () => { toTop.hidden = scrollY < 600; }, { passive: true });
+toTop.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
 
 renderStatic();
-renderGrid();
+renderList();

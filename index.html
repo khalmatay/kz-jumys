@@ -17,29 +17,42 @@
   </script>
 </head>
 <body>
-  <div class="page">
-    <nav class="top">
-      <div class="mono lang">
+  <nav class="top mono">
+    <a class="logo" href="./">KZ&nbsp;Intern</a>
+    <div class="top-right">
+      <div class="lang">
         <button type="button" data-lang="ru">RU</button>
         <button type="button" data-lang="kk">ҚАЗ</button>
       </div>
       <button type="button" class="theme" id="theme" aria-label="Тёмная тема">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       </button>
-    </nav>
+    </div>
+  </nav>
 
-    <header>
+  <main class="page">
+    <header class="hero">
       <h1 data-i18n="title"></h1>
-      <p class="sub" data-i18n="lead"></p>
+      <p class="sub" id="count"></p>
     </header>
 
-    <section>
+    <div class="views mono" role="tablist">
+      <button type="button" data-view="list" data-i18n="viewList"></button>
+      <button type="button" data-view="cards" data-i18n="viewCards"></button>
+    </div>
+
+    <div class="tools">
       <input id="search" type="search" autocomplete="off" />
-      <div class="mono filters" id="chips" role="group"></div>
-      <p class="mono count" id="count"></p>
-      <ul class="list" id="grid"></ul>
-      <p class="empty" id="empty" data-i18n="empty" hidden></p>
-    </section>
+      <label class="switch mono">
+        <input type="checkbox" id="notApplied" />
+        <span class="track"></span>
+        <span data-i18n="notAppliedFirst"></span>
+      </label>
+    </div>
+    <div class="filters mono" id="chips" role="group"></div>
+
+    <ol class="list" id="list"></ol>
+    <p class="empty" id="empty" data-i18n="empty" hidden></p>
 
     <section class="suggest">
       <h2 data-i18n="suggestTitle"></h2>
@@ -51,7 +64,9 @@
       <a href="https://github.com/khalmatay/kz-intern" target="_blank" rel="noopener">GitHub</a>
       <span class="note" data-i18n="footer"></span>
     </footer>
-  </div>
+  </main>
+
+  <button type="button" class="to-top" id="toTop" aria-label="Наверх" hidden>↑</button>
 
   <script src="companies.js"></script>
   <script src="app.js"></script>
