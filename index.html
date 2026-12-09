@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KZ Intern: стажировки в казахстанских компаниях</title>
+  <meta name="description" content="Каталог стажировок и вакансий для студентов и выпускников в компаниях Казахстана." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="logo" href="./">KZ<span>Intern</span></a>
+      <nav class="lang" aria-label="Язык / Тіл">
+        <button type="button" data-lang="ru">RU</button>
+        <button type="button" data-lang="kk">ҚАЗ</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <h1 data-i18n="title"></h1>
+      <p class="lead" data-i18n="lead"></p>
+      <p class="count" id="count"></p>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="controls">
+      <input id="search" type="search" autocomplete="off" />
+      <div class="chips" id="chips" role="group"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" data-i18n="empty" hidden></p>
+
+    <section class="suggest">
+      <h2 data-i18n="suggestTitle"></h2>
+      <p data-i18n="suggestText"></p>
+      <a class="btn" id="suggestLink" target="_blank" rel="noopener" data-i18n="suggestBtn"></a>
+    </section>
+  </main>
+
+  <footer class="wrap foot" data-i18n="footer"></footer>
+
+  <script src="companies.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
