@@ -17,6 +17,7 @@ const TEXT = {
     suggestTitle: "Не нашли компанию?",
     suggestText: "Знаете казахстанскую компанию, которая ищет людей?",
     suggestBtn: "Предложите её",
+    addCompany: "Добавить компанию",
     footer: "Статусы заявок хранятся только в вашем браузере. Вакансии и условия работы определяют сами компании; если у компании нет страницы карьеры, ссылка ведёт на её вакансии на hh.kz.",
     industries: { all: "Все", it: "IT", bank: "Банки и финансы", telecom: "Телеком", energy: "Энергетика", consulting: "Консалтинг", transport: "Транспорт", retail: "Ритейл" },
   },
@@ -33,6 +34,7 @@ const TEXT = {
     suggestTitle: "Компанияны таппадыңыз ба?",
     suggestText: "Қызметкер іздеп жүрген қазақстандық компанияны білесіз бе?",
     suggestBtn: "Ұсыныңыз",
+    addCompany: "Компания қосу",
     footer: "Өтінім мәртебелері тек сіздің браузеріңізде сақталады. Бос орындар мен жұмыс шарттарын компаниялардың өздері анықтайды; компанияның мансап беті болмаса, сілтеме оның hh.kz-тегі бос орындарына апарады.",
     industries: { all: "Барлығы", it: "IT", bank: "Банктер мен қаржы", telecom: "Телеком", energy: "Энергетика", consulting: "Консалтинг", transport: "Көлік", retail: "Ритейл" },
   },
@@ -77,8 +79,9 @@ function renderStatic() {
   $("search").placeholder = t.search;
   $("count").textContent = t.count(window.COMPANIES.length);
   $("suggestLink").href = REPO_ISSUES;
+  $("addLink").href = REPO_ISSUES;
   $("notApplied").checked = state.notAppliedFirst;
-  document.querySelectorAll(".lang button").forEach((b) =>
+  document.querySelectorAll(".seg button").forEach((b) =>
     b.classList.toggle("active", b.dataset.lang === state.lang));
   document.querySelectorAll(".views button").forEach((b) => {
     b.classList.toggle("active", b.dataset.view === state.view);
@@ -144,7 +147,7 @@ function renderList() {
   $("empty").hidden = list.length > 0;
 }
 
-document.querySelectorAll(".lang button").forEach((b) =>
+document.querySelectorAll(".seg button").forEach((b) =>
   b.addEventListener("click", () => {
     state.lang = b.dataset.lang;
     localStorage.setItem("lang", state.lang);
